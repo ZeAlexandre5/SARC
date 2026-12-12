@@ -27,10 +27,8 @@
                    required>
         </div>
 
-        <div class="col-md-3">
-            <button class="btn btn-primary w-100 py-2 btn-hover" type="submit">
-                <i class="fas fa-filter me-2"></i>Selecionar Data
-            </button>
+        <div class="col-md-3 d-none">
+            <button class="btn btn-primary w-100 py-2 btn-hover" type="submit">Selecionar Data</button>
         </div>
 
         <div class="mt-2">
@@ -492,6 +490,11 @@ document.addEventListener("DOMContentLoaded", async function() {
         altInput: true,
         altFormat: "d/m/Y",
         allowInput: true,
+        onChange: function(selectedDates, dateStr) {
+            if (dateStr) {
+                document.getElementById('selecionarDataForm').requestSubmit();
+            }
+        },
         minDate: "today",
         disable: [
             function(date) {
