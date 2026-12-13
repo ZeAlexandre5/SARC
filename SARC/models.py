@@ -240,6 +240,7 @@ class SalaGenérica(models.Model):
 class ReservaSalaGenérica(models.Model):
     """Reservas de salas genéricas - exclusivas para professores"""
     id_reserva_generica = models.AutoField(primary_key=True)
+    anexo = models.FileField(upload_to='reservas_salas/%Y/%m/', blank=True, null=True, verbose_name='Anexo')
     professor = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='reservas_salas_genericas')
     sala = models.ForeignKey(Sala, on_delete=models.CASCADE, related_name='reservas_outras_salas')
     data = models.DateField()

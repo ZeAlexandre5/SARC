@@ -1032,7 +1032,7 @@ def reservar_sala_generica(request, id_sala=None):
         sala = get_object_or_404(Sala, id_sala=id_sala, tipo__in=['sala_aula', 'outro'])
 
     if request.method == 'POST':
-        form = ReservaSalaGenéricaForm(request.POST, sala_selecionada=sala)
+        form = ReservaSalaGenéricaForm(request.POST, request.FILES, sala_selecionada=sala)
         if form.is_valid():
             reserva = form.save(commit=False)
             reserva.professor = usuario
@@ -1090,7 +1090,7 @@ def editar_reserva_sala_generica(request, id_reserva):
         return redirect('minhas_reservas_salas_genericas')
 
     if request.method == 'POST':
-        form = ReservaSalaGenéricaForm(request.POST, instance=reserva)
+        form = ReservaSalaGenéricaForm(request.POST, request.FILES, instance=reserva)
         if form.is_valid():
             form.save()
             messages.success(request, 'Reserva atualizada com sucesso!')

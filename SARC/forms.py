@@ -392,11 +392,12 @@ class ReservaSalaGenéricaForm(forms.ModelForm):
 
     class Meta:
         model = ReservaSalaGenérica
-        fields = ['sala', 'data', 'horario', 'numero_alunos', 'motivo']
+        fields = ['sala', 'data', 'horario', 'numero_alunos', 'motivo', 'anexo']
         widgets = {
             'data': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
             'numero_alunos': forms.NumberInput(attrs={'class': 'form-control', 'min': 1}),
             'motivo': forms.Textarea(attrs={'rows': 3, 'class': 'form-control', 'placeholder': 'Motivo da reserva...'}),
+            'anexo': forms.ClearableFileInput(attrs={'class': 'form-control'}),
         }
         labels = {
             'data': 'Data da Reserva',

@@ -80,6 +80,7 @@
                                 <th><i class="fas fa-desktop me-1"></i> Computador</th>
                                 <th><i class="fas fa-users me-1"></i> Alunos</th>
                                 <th><i class="fas fa-file-alt me-1"></i> Motivo</th>
+                                <th><i class="fas fa-paperclip me-1"></i> Anexo</th>
                                 <th><i class="fas fa-check-circle me-1"></i> Status</th>
                                 <th><i class="fas fa-cog me-1"></i> Ações</th>
                             </tr>
@@ -103,6 +104,7 @@
                                 </td>
                                 <td class="text-white">-</td>
                                 <td class="text-white">{{ reserva.motivo|truncatewords:8 }}</td>
+                                <td class="text-white"><span class="text-white-50">-</span></td>
                                 <td>
                                     <span class="badge {% if reserva.presenca == 'presente' %}bg-success{% elif reserva.presenca == 'ausente' %}bg-danger{% else %}bg-warning{% endif %}">
                                         {{ reserva.get_presenca_display }}
@@ -146,6 +148,7 @@
                                     <span class="badge bg-info">{{ reserva.numero_alunos }}</span>
                                 </td>
                                 <td class="text-white">{{ reserva.motivo|truncatewords:8 }}</td>
+                                <td class="text-white">{% if reserva.anexo %}<a href="{{ reserva.anexo.url }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info">Ver anexo</a>{% else %}<span class="text-white-50">-</span>{% endif %}</td>
                                 <td>
                                     <span class="badge {% if reserva.presenca == 'presente' %}bg-success{% elif reserva.presenca == 'ausente' %}bg-danger{% else %}bg-warning{% endif %}">
                                         {{ reserva.get_presenca_display }}
