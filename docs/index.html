@@ -7,14 +7,14 @@
   <title>SARC — Manual do Usuário</title>
   <style>
     :root {
-      --green: #1f7a4d;
-      --green-dark: #155c39;
-      --green-light: #eaf5ef;
-      --ink: #18312a;
-      --muted: #60736b;
-      --line: #dce7e1;
+      --sarc-red: #940404;
+      --sarc-red-dark: #7a0303;
+      --sarc-red-light: #f8eaea;
+      --ink: #212529;
+      --muted: #6c757d;
+      --line: #dee2e6;
       --paper: #ffffff;
-      --background: #f4f8f6;
+      --background: #f4f6f8;
     }
 
     * { box-sizing: border-box; }
@@ -31,8 +31,9 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--line);
+      background-color: var(--sarc-red);
+      border-bottom: 1px solid var(--sarc-red-dark);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
       backdrop-filter: blur(10px);
     }
 
@@ -47,26 +48,26 @@
       justify-content: space-between;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #ffffff; }
     .brand-mark {
       width: 42px; height: 42px; border-radius: 12px;
       display: grid; place-items: center;
-      background: var(--green); color: white;
+      background: #ffffff; color: var(--sarc-red);
       font-weight: 800; letter-spacing: 1px;
-      box-shadow: 0 6px 16px rgba(31, 122, 77, 0.18);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
     }
     .brand strong { display: block; font-size: 17px; }
-    .brand span { color: var(--muted); font-size: 13px; }
+    .brand span { color: #ffdddd; font-size: 13px; }
 
     .search-wrap { position: relative; width: min(360px, 38vw); }
     .search-wrap input {
       width: 100%; height: 42px;
-      border: 1px solid var(--line); border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 22px;
       padding: 0 42px 0 16px;
-      background: #f9fbfa; color: var(--ink);
+      background: #ffffff; color: var(--ink);
       outline: none;
     }
-    .search-wrap input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(31,122,77,.12); }
+    .search-wrap input:focus { border-color: #ffffff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22); }
     .search-icon { position: absolute; right: 16px; top: 11px; color: var(--muted); }
 
     .layout {
@@ -98,17 +99,17 @@
       text-decoration: none;
       font-size: 14px;
     }
-    .sidebar a:hover, .sidebar a.active { background: var(--green-light); color: var(--green-dark); }
+    .sidebar a:hover, .sidebar a.active { background: var(--sarc-red-light); color: var(--sarc-red-dark); }
 
     main { min-width: 0; }
     .hero {
       overflow: hidden;
       position: relative;
       border-radius: 20px;
-      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      background: linear-gradient(135deg, var(--sarc-red-dark), var(--sarc-red));
       color: white;
       padding: 38px;
-      box-shadow: 0 12px 30px rgba(31, 122, 77, .16);
+      box-shadow: 0 12px 30px rgba(148, 4, 4, 0.18);
     }
     .hero::after {
       content: ""; position: absolute; width: 220px; height: 220px;
@@ -121,9 +122,9 @@
     .notice {
       margin: 18px 0 0;
       padding: 14px 16px;
-      border: 1px solid #b7d7c5;
+      border: 1px solid #e1bcbc;
       border-radius: 12px;
-      background: var(--green-light);
+      background: var(--sarc-red-light);
       font-size: 14px;
     }
 
@@ -133,7 +134,7 @@
       padding: 18px; text-decoration: none; color: var(--ink);
       transition: transform .15s, box-shadow .15s, border-color .15s;
     }
-    .card:hover { transform: translateY(-3px); border-color: #b7d7c5; box-shadow: 0 10px 24px rgba(24,49,42,.08); }
+    .card:hover { transform: translateY(-3px); border-color: #e1bcbc; box-shadow: 0 10px 24px rgba(33,37,41,.08); }
     .card strong { display: block; margin-bottom: 4px; }
     .card span { color: var(--muted); font-size: 13px; }
 
@@ -154,7 +155,7 @@
     .section-number {
       flex: 0 0 38px; height: 38px; border-radius: 10px;
       display: grid; place-items: center;
-      background: var(--green-light); color: var(--green-dark);
+      background: var(--sarc-red-light); color: var(--sarc-red);
       font-weight: 800;
     }
     .section-title { flex: 1; }
@@ -170,8 +171,8 @@
 
     .tip {
       margin-top: 14px; padding: 12px 14px;
-      border-left: 4px solid var(--green); border-radius: 6px;
-      background: #f7faf8; color: var(--muted); font-size: 14px;
+      border-left: 4px solid var(--sarc-red); border-radius: 6px;
+      background: var(--sarc-red-light); color: var(--muted); font-size: 14px;
     }
 
     .no-results { display: none; padding: 20px; text-align: center; color: var(--muted); }
