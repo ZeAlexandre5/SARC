@@ -27,3 +27,5 @@ Facilitar o agendamento dos laboratórios de informática do IFRN - Campus São 
 http://34.58.125.225/ (José Alexandre)
 http://136.115.173.172/ (Artur Felipe)
 
+Tutorial do usuário:
+https://zealexandre5.github.io/SARC/
